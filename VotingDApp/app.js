@@ -1,5 +1,5 @@
 const contractAddress = "0x0fB16b4387078aC97F4Bf9c985a9df292cc6ecb9";
-const contractABI = [[
+const contractABI = [
 	{
 		"inputs": [],
 		"stateMutability": "nonpayable",
@@ -100,7 +100,7 @@ const contractABI = [[
 		"stateMutability": "nonpayable",
 		"type": "function"
 	}
-]];
+];
 
 let provider;
 let signer;
@@ -145,10 +145,13 @@ async function loadCandidates() {
         div.className = "candidate";
 
         div.innerHTML = `
-            <h3>${candidate.name}</h3>
+            <h3></h3>
             <p>Votes: ${candidate.voteCount}</p>
             <button onclick="vote(${i})">Vote</button>
         `;
+
+        // textContent, not innerHTML: names come from the chain and are untrusted.
+        div.querySelector("h3").textContent = candidate.name;
 
         candidatesList.appendChild(div);
     }
@@ -164,6 +167,6 @@ async function vote(index) {
         loadCandidates();
 
     } catch (error) {
-        alert("Error: " + error.reason);
+        alert("Error: " + (error.reason || error.message));
     }
 }
